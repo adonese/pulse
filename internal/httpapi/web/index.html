@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pulse | Price alerts</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container toolbar">
+        <a class="brand" href="/">
+          <svg width="28" height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+            <path d="M1 13h6l4-10 6 18 4-10 2 2h4" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+          </svg>
+          Pulse
+        </a>
+        <h1>Price alerts</h1>
+        <a href="/traders.html">Trading desk</a>
+        <span id="feed-label"></span>
+        <span id="connection" role="status">Disconnected</span>
+        <form id="connect">
+          <label for="token">Operator token</label>
+          <input
+            id="token"
+            type="password"
+            autocomplete="off"
+            placeholder="PULSE_API_TOKEN"
+            title="The token stays in this tab."
+            required
+            minlength="24"
+          />
+          <button>Connect</button>
+        </form>
+        <a id="disconnect" href="/" hidden>Disconnect</a>
+      </div>
+    </header>
+    <main class="container">
+      <div id="feed-warning" role="status"></div>
+      <div id="notice" role="status"></div>
+      <section class="metrics" aria-label="Engine counters">
+        <div>
+          Accepted ticks
+          <strong id="accepted">—</strong>
+          <small id="rate"></small>
+        </div>
+        <div>
+          Alerts
+          <strong id="alerts-count">—</strong>
+          <small id="cursor"></small>
+        </div>
+        <div>
+          Queued requests
+          <strong id="queue">—</strong>
+          <small id="commit"></small>
+        </div>
+        <div>
+          Pending webhooks
+          <strong id="pending">—</strong>
+          <small id="dead"></small>
+        </div>
+      </section>
+      <div class="workspace">
+        <details id="compose" open>
+          <summary>New rule</summary>
+          <form id="rule-form">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" maxlength="200" value="Bitcoin above 101" required />
+            </div>
+            <div>
+              <label for="instrument">Instrument</label>
+              <input
+                id="instrument"
+                list="instrument-options"
+                maxlength="128"
+                value="BTC/USD"
+                aria-describedby="instrument-hint"
+                required
+              />
+              <datalist id="instrument-options"></datalist>
+              <small id="instrument-hint">Use the exact symbol from Quotes.</small>
+            </div>
+            <div>
+              <label for="kind">Condition</label>
+              <select id="kind">
+                <option value="cross_up">Crosses above</option>
+                <option value="cross_down">Crosses below</option>
+                <option value="above">Enters above</option>
+                <option value="below">Enters below</option>
+                <option value="percent_up">Rises over a time window</option>
+                <option value="percent_down">Falls over a time window</option>
+              </select>
+            </div>
+            <div id="threshold-fields">
+              <label for="threshold">Price threshold</label>
+              <input id="threshold" inputmode="decimal" value="101" required />
+            </div>
+            <div id="percent-fields" class="row" hidden>
+              <div>
+                <label for="change">Change (bps)</label>
+                <input id="change" type="number" min="1" max="1000000" value="100" />
+                <small>100 bps = 1%</small>
+              </div>
+              <div>
+                <label for="window">Lookback (s)</label>
+                <input id="window" type="number" min="1" max="86400" value="60" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="mode">Repeat</label>
+                <select id="mode">
+                  <option value="edge">Every time</option>
+                  <option value="once">Once</option>
+                </select>
+              </div>
+              <div>
+                <label for="cooldown">Cooldown (s)</label>
+                <input id="cooldown" type="number" min="0" max="86400" value="0" />
+              </div>
+            </div>
+            <button id="save-rule" type="submit" disabled>Create rule</button>
+          </form>
+        </details>
+        <div class="monitor">
+          <section>
+            <h2 id="quotes-heading">Quotes</h2>
+            <div class="table-scroll">
+              <table aria-labelledby="quotes-heading">
+                <thead>
+                  <tr>
+                    <th>Instrument</th>
+                    <th>Price</th>
+                    <th>Source</th>
+                    <th>Event time</th>
+                  </tr>
+                </thead>
+                <tbody id="quotes-body">
+                  <tr>
+                    <td colspan="4" class="empty">Connect to view quotes.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section>
+            <div class="section-heading">
+              <h2 id="rules-heading">Rules</h2>
+              <small id="rule-notice" role="status"></small>
+              <small id="rule-count"></small>
+            </div>
+            <div class="table-scroll">
+              <table aria-labelledby="rules-heading">
+                <thead>
+                  <tr>
+                    <th>Rule</th>
+                    <th>Condition</th>
+                    <th>State</th>
+                    <th aria-label="Actions"></th>
+                  </tr>
+                </thead>
+                <tbody id="rules-body">
+                  <tr>
+                    <td colspan="4" class="empty">No rules loaded.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="pagination" hidden>
+              <button id="first-rules" type="button" disabled>First page</button>
+              <button id="next-rules" type="button" disabled>Next 100</button>
+            </div>
+          </section>
+          <section class="journal">
+            <div class="section-heading">
+              <h2 id="journal-heading">Alert journal</h2>
+              <small>Latest 200</small>
+            </div>
+            <div class="table-scroll">
+              <table aria-labelledby="journal-heading">
+                <thead>
+                  <tr>
+                    <th>Cursor</th>
+                    <th>Event time</th>
+                    <th>Instrument</th>
+                    <th>Price</th>
+                    <th>Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="event-list">
+                  <tr>
+                    <td colspan="5" class="empty">No alerts loaded.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <details class="diagnostics">
+            <summary>Diagnostics</summary>
+            <pre id="diagnostics">Connect to view service status.</pre>
+          </details>
+        </div>
+      </div>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

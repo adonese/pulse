@@ -1,0 +1,27 @@
+[Unit]
+Description=Pulse market alert engine
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pulse
+Group=pulse
+EnvironmentFile=/etc/pulse/pulse.env
+ExecStart=/opt/pulse/pulse
+WorkingDirectory=/var/lib/pulse
+StateDirectory=pulse
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=20s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/pulse
+UMask=0077
+LimitNOFILE=4096
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

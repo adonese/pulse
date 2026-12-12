@@ -1,0 +1,8 @@
+# Install Caddy on the host and set the DOMAIN environment variable there.
+# The service remains bound to 127.0.0.1:8080 on the host.
+{$DOMAIN} {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8080 {
+        flush_interval -1
+    }
+}

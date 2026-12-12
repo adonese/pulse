@@ -1,0 +1,36 @@
+services:
+  pulse:
+    build: .
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 20s
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PULSE_API_TOKEN: ${PULSE_API_TOKEN:?Export PULSE_API_TOKEN before running Compose}
+      PULSE_FEED:
+      PULSE_TD_API_KEY:
+      PULSE_TD_SYMBOLS:
+      PULSE_TD_URL:
+      PULSE_TD_READ_TIMEOUT:
+      PULSE_WEBHOOK_URL:
+      PULSE_WEBHOOK_SECRET:
+      PULSE_WEBHOOK_ALLOWED_HOSTS:
+      PULSE_WEBHOOK_ALLOW_PRIVATE:
+      PULSE_QUEUE_SIZE:
+      PULSE_MAX_BATCH_TICKS:
+      PULSE_MAX_ALERTS_PER_BATCH:
+      PULSE_MAX_RULES:
+      PULSE_MAX_INSTRUMENTS:
+      PULSE_MAX_RULE_STATES:
+      PULSE_MAX_HISTORY_POINTS:
+    volumes:
+      - pulse-data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    cpus: 2
+
+volumes:
+  pulse-data:

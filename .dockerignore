@@ -1,0 +1,13 @@
+.git
+.env
+data
+bin
+*.db
+*.prof
+coverage.out
+__pycache__
+secrets
+.sops.yaml
+*.agekey
+age-key.txt
+.env.*

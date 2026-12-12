@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Trading desk · Pulse</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/traders.css" />
+    <script src="/traders.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="container toolbar">
+        <a class="brand" href="/">Pulse</a>
+        <h1>Trading desk</h1>
+        <a href="/">Operator dashboard</a>
+        <form id="account">
+          <label for="trader">User ID</label>
+          <input id="trader" maxlength="128" autocomplete="off" required />
+          <button>Open</button>
+        </form>
+      </div>
+    </header>
+    <main class="container">
+      <div id="summary">
+        <h2 id="workspace"></h2>
+        <small>User IDs are public. Use an alias and keep private data out of rules.</small>
+      </div>
+      <p id="feedback" role="status"></p>
+      <div class="desk">
+        <section>
+          <h2>New alert</h2>
+          <form id="builder">
+            <label>
+              Name
+              <input id="label" required maxlength="200" value="Bitcoin breakout" />
+            </label>
+            <label>
+              Symbols
+              <input id="symbols" required value="BTC/USD" placeholder="AAPL, MSFT, SPY" />
+            </label>
+            <small>Separate symbols with commas. Each fires independently.</small>
+            <label>
+              Trigger
+              <select id="join">
+                <option value="all">All conditions are true</option>
+                <option value="any">Any condition is true</option>
+                <option value="news">New company press release</option>
+              </select>
+            </label>
+            <div id="conditions"></div>
+            <button id="add" type="button">+ Add condition</button>
+            <small id="hint"></small>
+            <button id="create">Create alert</button>
+          </form>
+        </section>
+        <div>
+          <section>
+            <div class="section-heading">
+              <h2>Active rules</h2>
+              <span id="count"></span>
+            </div>
+            <div id="rules"></div>
+          </section>
+          <section id="history" hidden>
+            <div class="section-heading">
+              <h2 id="history-title"></h2>
+              <button id="close" type="button">Close</button>
+            </div>
+            <div id="results" class="table-scroll"></div>
+          </section>
+          <section>
+            <div class="section-heading">
+              <h2>Recent alerts</h2>
+              <small id="refresh"></small>
+            </div>
+            <div id="alerts" class="table-scroll"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

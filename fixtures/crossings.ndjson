@@ -1,0 +1,6 @@
+{"id":"fixture-1","source":"fixture","instrument":"BTC/USD","price":"99","time":"2026-12-12T08:12:00Z","sequence":1}
+{"id":"fixture-2","source":"fixture","instrument":"BTC/USD","price":"101","time":"2026-12-12T08:12:00Z","sequence":2}
+{"id":"fixture-3","source":"fixture","instrument":"BTC/USD","price":"102","time":"2026-12-12T08:12:00Z","sequence":3}
+{"id":"fixture-4","source":"fixture","instrument":"BTC/USD","price":"103","time":"2026-12-12T08:12:01Z","sequence":4}
+{"id":"fixture-5","source":"fixture","instrument":"BTC/USD","price":"100","time":"2026-12-12T08:12:02Z","sequence":5}
+{"id":"fixture-6","source":"fixture","instrument":"BTC/USD","price":"102","time":"2026-12-12T08:12:03Z","sequence":6}

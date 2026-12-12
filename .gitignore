@@ -1,0 +1,17 @@
+.env
+data/
+bin/
+*.db
+*.db.lock
+*.test
+coverage.out
+coverage.html
+*.prof
+__pycache__/
+secrets/
+.sops.yaml
+ai-transcripts/
+ai-transcripts*.zip
+*.agekey
+age-key.txt
+.env.*
